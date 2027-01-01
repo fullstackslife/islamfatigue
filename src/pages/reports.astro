@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 ---
 
 <Base title="Reports">
-  <div class="page">
+  <div class="page page--wide">
     <p class="page__eyebrow">Research</p>
     <h1>Reports</h1>
     <p class="lede">
@@ -14,5 +14,37 @@ import Base from '../layouts/Base.astro';
       Reports are written in Markdown and cite public sources in an evidence log.
     </p>
     <p class="muted">No reports are published yet.</p>
+
+    <h2>The record, in photographs</h2>
+    <p>
+      Documentary photographs from the attacks catalog, each with its credit
+      line. Photographs are evidence of the event shown and nothing more.
+    </p>
+    <div class="photo-grid">
+      <figure class="figure">
+        <img
+          src="/images/collected/westgate-mall-smoke-nairobi-2013.jpg"
+          alt="Smoke rising above the Westgate shopping mall in Nairobi during the al-Shabaab attack on the mall"
+          loading="lazy"
+        />
+        <figcaption>
+          Smoke rises over the Westgate mall in Nairobi during the al-Shabaab
+          attack, 23 September 2013. Photo: Anne Knight, CC BY-SA 3.0, via
+          Wikimedia Commons
+        </figcaption>
+      </figure>
+      <figure class="figure">
+        <img
+          src="/images/collected/nova-festival-memorial-reim.jpg"
+          alt="The memorial board at the Nova festival site near Re'im, with flowers and an Israeli flag"
+          loading="lazy"
+        />
+        <figcaption>
+          The memorial at the Nova festival site near Re'im, Israel, for the
+          victims of the Hamas attack of 7 October 2023. Photo: Obladig, CC
+          BY-SA 4.0, via Wikimedia Commons
+        </figcaption>
+      </figure>
+    </div>
   </div>
 </Base>

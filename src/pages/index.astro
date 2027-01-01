@@ -13,6 +13,16 @@ const sections = [
     text: 'Profiles of public organizations, networks and campaigns.',
   },
   {
+    href: '/designations/',
+    title: 'Designations',
+    text: 'The government designation records behind the catalog, in one table.',
+  },
+  {
+    href: '/boycott/',
+    title: 'Boycott',
+    text: "Companies that pay for halal certification, listed from the certifiers' own registers.",
+  },
+  {
     href: '/ideology/',
     title: 'Ideology',
     text: 'Plain-language explainers built from primary sources.',
@@ -32,25 +42,101 @@ const sections = [
     title: 'Submit a Tip',
     text: 'Send a public source for our reviewers.',
   },
+  {
+    href: '/support/',
+    title: 'Support',
+    text: 'The catalog runs on donations. No ads, no paywall.',
+  },
 ];
 ---
 
 <Base title="Home">
   <div class="page page--wide">
-    <p class="page__eyebrow">Public record, documented</p>
-    <h1>We follow the evidence, in public.</h1>
-    <p class="lede">
-      IslamFatigue is a catalog of radical Islamist individuals and organizations
-      worldwide. We cover only what a public record shows: spreading hate, inciting
-      violence, or supporting designated terrorist organizations.
-    </p>
+    <div class="hero">
+      <div>
+        <p class="page__eyebrow">Public record, documented</p>
+        <h1>We follow the evidence, in public.</h1>
+        <p class="lede">
+          IslamFatigue is a catalog of radical Islamist individuals and
+          organizations worldwide. We cover only what a public record shows:
+          spreading hate, inciting violence, or supporting designated terrorist
+          organizations.
+        </p>
+        <div class="hero__actions">
+          <a class="button" href="/organizations/">Browse the organizations</a>
+          <a class="button button--ghost" href="/ideology/">Read the ideology case</a>
+        </div>
+      </div>
+      <figure class="hero__figure">
+        <img
+          src="/images/generated/ILLUSTRATION-hero-cage-shadow-over-free-city.webp"
+          alt="Illustration of a free city in daylight, with a courthouse, a page of the Constitution, and schoolgirls carrying books, while a black banner on a tower casts a cage-shaped shadow across the street"
+          width="2048"
+          height="1152"
+        />
+        <figcaption>
+          Illustration: a black banner casts a cage-shaped shadow over a free
+          city. Generated illustration, not a photograph.
+        </figcaption>
+      </figure>
+    </div>
+
+    <ul class="stats">
+      <li>
+        <span class="stats__num">59</span>
+        <span class="stats__label">designated organizations profiled, each with its US State Department designation record</span>
+      </li>
+      <li>
+        <span class="stats__num">88</span>
+        <span class="stats__label">attacks cataloged, from the 1998 embassy bombings to today</span>
+      </li>
+      <li>
+        <span class="stats__num">15,365+</span>
+        <span class="stats__label">killed documented, the documented floor from the attacks catalog</span>
+      </li>
+      <li>
+        <span class="stats__num">37</span>
+        <span class="stats__label">halal-certified companies listed for boycott, from the certifiers' own registers</span>
+      </li>
+    </ul>
+
     <div class="note">
       <p>
-        The catalog is being built. Profiles, explainers and reports are not
-        published yet. Every entry will meet our
+        The catalog is live. The 59 organization profiles, the designations
+        table, and the lead ideology article are published, and the attacks
+        catalog and boycott list are being wired in. Every entry meets our
         <a href="/standards/">evidence standard</a> before it goes live.
       </p>
     </div>
+
+    <h2>The record, in photographs</h2>
+    <div class="photo-grid">
+      <figure class="figure">
+        <img
+          src="/images/collected/ground-zero-fema-2001.jpg"
+          alt="Debris and the ruined World Trade Center site at Ground Zero, with US flags, 17 days after the September 11 attacks"
+          loading="lazy"
+        />
+        <figcaption>
+          Ground Zero, New York, 28 September 2001, seventeen days after the
+          September 11 attacks. Photo: Andrea Booher / FEMA, public domain, via
+          Wikimedia Commons
+        </figcaption>
+      </figure>
+      <figure class="figure">
+        <img
+          src="/images/collected/raqqa-after-isis-sdf-street-2017.jpg"
+          alt="Syrian Democratic Forces members in a rubble-filled street in Raqqa after the battle to retake the city from ISIS"
+          loading="lazy"
+        />
+        <figcaption>
+          Syrian Democratic Forces in a Raqqa street after the battle to retake
+          the caliphate's capital from ISIS, September 2017. Photo: VOA / US
+          government, public domain, via Wikimedia Commons
+        </figcaption>
+      </figure>
+    </div>
+
     <h2>Sections</h2>
     <ul class="card-grid">
       {
