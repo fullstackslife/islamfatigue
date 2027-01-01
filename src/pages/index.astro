@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+
+const sections = [
+  {
+    href: '/individuals/',
+    title: 'Individuals',
+    text: 'Profiles of public figures with a documented public record.',
+  },
+  {
+    href: '/organizations/',
+    title: 'Organizations',
+    text: 'Profiles of public organizations, networks and campaigns.',
+  },
+  {
+    href: '/ideology/',
+    title: 'Ideology',
+    text: 'Plain-language explainers built from primary sources.',
+  },
+  {
+    href: '/how-it-spreads/',
+    title: 'How It Spreads',
+    text: 'The channels and funding behind the movement.',
+  },
+  {
+    href: '/reports/',
+    title: 'Reports',
+    text: 'Longer research built on the same evidence standard.',
+  },
+  {
+    href: '/submit-a-tip/',
+    title: 'Submit a Tip',
+    text: 'Send a public source for our reviewers.',
+  },
+];
+---
+
+<Base title="Home">
+  <div class="page page--wide">
+    <p class="page__eyebrow">Public record, documented</p>
+    <h1>We follow the evidence, in public.</h1>
+    <p class="lede">
+      IslamFatigue is a catalog of radical Islamist individuals and organizations
+      worldwide. We cover only what a public record shows: spreading hate, inciting
+      violence, or supporting designated terrorist organizations.
+    </p>
+    <div class="note">
+      <p>
+        The catalog is being built. Profiles, explainers and reports are not
+        published yet. Every entry will meet our
+        <a href="/standards/">evidence standard</a> before it goes live.
+      </p>
+    </div>
+    <h2>Sections</h2>
+    <ul class="card-grid">
+      {
+        sections.map((item) => (
+          <li>
+            <a class="card" href={item.href}>
+              <strong>{item.title}</strong>
+              <span>{item.text}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <h2>Start here</h2>
+    <p>
+      Read the <a href="/about/">mission</a>, the
+      <a href="/standards/">evidence standard</a>, and the
+      <a href="/corrections/">correction and removal process</a>.
+    </p>
+  </div>
+</Base>

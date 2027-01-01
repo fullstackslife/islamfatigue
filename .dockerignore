@@ -1,0 +1,11 @@
+node_modules
+dist
+.astro
+.git
+.gitignore
+.env
+.env.*
+*.log
+docker-compose.yml
+Dockerfile
+README.md

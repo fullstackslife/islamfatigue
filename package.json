@@ -1,0 +1,22 @@
+{
+  "name": "islamfatigue",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "IslamFatigue.xyz: a documented catalog of radical Islamist individuals and organizations.",
+  "scripts": {
+    "dev": "astro dev",
+    "prebuild": "npm run lint:copy",
+    "build": "astro build",
+    "preview": "astro preview",
+    "lint:copy": "node scripts/lint-public-copy.mjs",
+    "validate:content": "node scripts/validate-content.mjs",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^5.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}

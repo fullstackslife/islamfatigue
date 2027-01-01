@@ -1,0 +1,29 @@
+---
+const links = [
+  { href: '/about/', label: 'About' },
+  { href: '/standards/', label: 'Standards' },
+  { href: '/corrections/', label: 'Corrections' },
+  { href: '/submit-a-tip/', label: 'Submit a Tip' },
+];
+---
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p><strong>IslamFatigue</strong></p>
+      <p>A documented catalog of radical Islamist individuals and organizations worldwide.</p>
+      <p>IslamFatigue.xyz</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        {
+          links.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</footer>
