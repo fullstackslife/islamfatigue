@@ -1,0 +1,44 @@
+{
+  "number": 14,
+  "slug": "isis-cubs-of-the-caliphate-2014-2017",
+  "title": "Islamic State \"Cubs of the Caliphate\" training system, Syria and Iraq, 2014 to 2017 (PROGRAM)",
+  "entryType": "PROGRAM",
+  "dateText": "2014 to 2017",
+  "place": "Syria and Iraq",
+  "country": "Syria and Iraq",
+  "countryCode": "SY,IQ",
+  "description": "The Islamic State ran a formal system for turning children, including abducted Yazidi boys aged roughly 8 to 15, into fighters, which it called the Cubs of the Caliphate. The Quilliam Foundation's March 2016 report The Children of Islamic State, produced with the Roméo Dallaire Child Soldiers Initiative, documented schooling and training that normalized violence, including children watching public executions and being used in combat, suicide bombings, and executions. Separately, the Associated Press interviewed an escaped Yazidi boy, renamed Yahya by his captors, who described the Farouq Institute for Cubs in Raqqa: some 120 boys were each given a doll and a sword and instructed to behead the doll, and were told it was the head of the infidels. No graphic material is linked; both sources are text reporting.",
+  "sources": [
+    {
+      "name": "Associated Press, In an IS training camp, children told: Behead the doll (July 20, 2015)",
+      "url": "https://apnews.com/general-news-f852b2d021254f06b9a002dfe25c7538",
+      "archivedUrl": "https://web.archive.org/web/20260828065049/https://apnews.com/general-news-f852b2d021254f06b9a002dfe25c7538",
+      "archiveDate": "2026-08-28",
+      "verification": "reporting verified",
+      "note": "The Associated Press interview with an escaped Yazidi boy renamed Yahya."
+    },
+    {
+      "name": "The Irish Times, Islamic State schools army of child soldiers in terrorism (March 8, 2016)",
+      "url": "https://www.irishtimes.com/news/world/middle-east/islamic-state-schools-army-of-child-soldiers-in-terrorism-1.2565121",
+      "archivedUrl": "https://web.archive.org/web/20240806015842/https://www.irishtimes.com/news/world/middle-east/islamic-state-schools-army-of-child-soldiers-in-terrorism-1.2565121",
+      "archiveDate": "2024-08-06",
+      "verification": "reporting verified"
+    },
+    {
+      "name": "Military Times (Associated Press), In an IS training camp, children told: Behead the doll (July 19, 2015)",
+      "url": "https://www.militarytimes.com/news/your-military/2015/07/19/in-an-is-training-camp-children-told-behead-the-doll/",
+      "archivedUrl": "https://web.archive.org/web/20251014033554/https://www.militarytimes.com/news/your-military/2015/07/19/in-an-is-training-camp-children-told-behead-the-doll/",
+      "archiveDate": "2025-10-14",
+      "verification": "reporting verified"
+    }
+  ],
+  "media": {
+    "kind": "photograph",
+    "src": "/images/collected/raqqa-after-isis-sdf-street-2017.jpg",
+    "alt": "Syrian Democratic Forces members in a rubble-filled street in Raqqa, Syria, in 2017, with destroyed buildings on both sides.",
+    "caption": "Raqqa, Syria, in late 2017, after the battle to retake the city from Islamic State. This photograph shows the city named in this entry. It does not show a training site or any child.",
+    "credit": "VOA / US government, public domain, via Wikimedia Commons",
+    "license": "Public domain"
+  },
+  "lastVerified": "2027-01-01"
+}
