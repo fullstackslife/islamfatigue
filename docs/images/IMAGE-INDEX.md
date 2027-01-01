@@ -122,6 +122,23 @@ All 12 entries: Graphic content flag: none.
 - Subject 7 alternative, a larger ISIS flag photograph: no larger license-verified documentary photograph was found; the collected US Army captured-flag photo is 480x360 and should be displayed small. Flag graphics and diagrams on Commons were rejected because the brief required a photograph in a documentary context.
 - Subject 10 alternative, Kfar Aza aftermath interiors: Commons holds CC BY-SA aftermath photographs from Kfar Aza (January 2024), but the collected entry uses the Nova festival memorial instead, which documents the same October 7 attack with zero graphic risk. Kfar Aza material should get an individual graphic-content review before any future use.
 
+## 13. Halal certification marks (public/images/marks/)
+
+Twelve certifier marks used in the "Know the Marks" section of the boycott page. Source for each: certifier's own mark, used to identify the certifier (nominative use).
+
+- `public/images/marks/ahf.png` - AHF, American Halal Foundation. Source: certifier's own mark, used to identify the certifier (nominative use).
+- `public/images/marks/bpjph.png` - BPJPH, Indonesia's Halal Product Assurance Organizing Agency. Source: certifier's own mark, used to identify the certifier (nominative use).
+- `public/images/marks/hfa.png` - HFA, Halal Food Authority. Source: certifier's own mark, used to identify the certifier (nominative use).
+- `public/images/marks/hfsaa.png` - HFSAA, Halal Food Standards Alliance of America. Source: certifier's own mark, used to identify the certifier (nominative use).
+- `public/images/marks/hmc.png` - HMC, Halal Monitoring Committee. Source: certifier's own mark, used to identify the certifier (nominative use).
+- `public/images/marks/hms.png` - HMS, Halal Monitoring Services. Source: certifier's own mark, used to identify the certifier (nominative use).
+- `public/images/marks/hto.png` - HTO, Halal Transactions of Omaha. Source: certifier's own mark, used to identify the certifier (nominative use).
+- `public/images/marks/ifanca-crescent-m.png` - IFANCA, Islamic Food and Nutrition Council of America, the Crescent-M. Source: certifier's own mark, used to identify the certifier (nominative use).
+- `public/images/marks/isa.png` - ISA, Islamic Services of America. Source: certifier's own mark, used to identify the certifier (nominative use).
+- `public/images/marks/iswa.png` - ISWA Halal Certification Department, USA Halal Chamber of Commerce. Source: certifier's own mark, used to identify the certifier (nominative use).
+- `public/images/marks/jakim.png` - JAKIM, Department of Islamic Development Malaysia. Source: certifier's own mark, used to identify the certifier (nominative use).
+- `public/images/marks/muis.png` - MUIS, Islamic Religious Council of Singapore. Source: certifier's own mark, used to identify the certifier (nominative use).
+
 ---
 
 ## Child Indoctrination media (added 2027-01-01)
