@@ -1,9 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
+import ProfileCatalog from '../components/ProfileCatalog.astro';
+import { getProfilesByKind } from '../lib/profiles';
+
+const profiles = getProfilesByKind('organization');
 ---
 
-<Base title="Radical Organizations">
-  <div class="page">
+<Base
+  title="Radical Organizations"
+  description="Profiles of public organizations, networks and campaigns with a documented public record, including United States Foreign Terrorist Organization designations."
+>
+  <div class="page page--wide">
     <p class="page__eyebrow">Catalog</p>
     <h1>Radical Organizations</h1>
     <p class="lede">
@@ -12,15 +19,12 @@ import Base from '../layouts/Base.astro';
       designated terrorist organizations.
     </p>
     <p>
-      No organization profiles are published yet. The same
-      <a href="/standards/">evidence standard</a> applies to every organization,
-      including US advocacy organizations. There are no exemptions.
+      Every profile uses the same <a href="/standards/">evidence standard</a>,
+      including US advocacy organizations. There are no exemptions. A government
+      designation is named only with the government and the date of the
+      designation. See all records in the
+      <a href="/designations/">designations table</a>.
     </p>
-    <div class="note">
-      <p>
-        A government designation is named only with the government and the date
-        of the designation.
-      </p>
-    </div>
+    <ProfileCatalog kind="organization" profiles={profiles} />
   </div>
 </Base>

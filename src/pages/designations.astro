@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import { familyLabel, familyOrder, getProfilesByKind, profileHref } from '../lib/profiles';
+
+const organizations = getProfilesByKind('organization');
+const orderedFamilies = familyOrder();
+const groups = orderedFamilies
+  .map((family) => ({
+    family,
+    label: familyLabel(family),
+    profiles: organizations
+      .filter((profile) => profile.family === family)
+      .sort((a, b) => a.name.display.localeCompare(b.name.display)),
+  }))
+  .filter((group) => group.profiles.length > 0);
+---
+
+<Base
+  title="Designations"
+  description="All government designation records in the catalog, grouped by family: name, family, government, list and date."
+>
+  <div class="page page--wide">
+    <p class="page__eyebrow">Public record</p>
+    <h1>Designations</h1>
+    <p class="lede">
+      Every government designation in the catalog, grouped by family. Each row
+      names the government, the list and the date. Every record links to the
+      profile and its evidence log.
+    </p>
+
+    <div class="note note--alert" role="note" aria-label="Delisted note">
+      <p>
+        <strong>Delisted note:</strong> Hayat Tahrir al-Sham (al-Nusrah Front) was delisted on
+        2025-07-08 and is NOT currently designated.
+      </p>
+    </div>
+
+    <div class="note" role="note" aria-label="Muslim Brotherhood note">
+      <p>
+        <strong>Note:</strong> The Egyptian Muslim Brotherhood parent is NOT US designated. Only the
+        listed branches are.
+      </p>
+    </div>
+
+    <p class="muted">
+      {organizations.length} organization profiles with designation records. Designation source:
+      <a href="https://www.state.gov/foreign-terrorist-organizations/" rel="noopener noreferrer">
+        U.S. Department of State Foreign Terrorist Organizations list
+      </a>
+      (verified 2026-12-31). No profile exists on this site for Hayat Tahrir al-Sham
+      (al-Nusrah Front).
+    </p>
+
+    {
+      groups.map((group) => (
+        <section class="designation-group" aria-labelledby={`family-${group.family}`}>
+          <h2 id={`family-${group.family}`}>
+            {group.label} <span class="muted">({group.profiles.length})</span>
+          </h2>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Name</th>
+                  <th scope="col">Family</th>
+                  <th scope="col">Government</th>
+                  <th scope="col">List</th>
+                  <th scope="col">Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                {group.profiles.map((profile) => (
+                  <tr>
+                    <td>
+                      <a href={profileHref(profile)}>{profile.name.display}</a>
+                    </td>
+                    <td>{group.label}</td>
+                    <td>
+                      {profile.designations.map((designation) => designation.government).join('; ') ||
+                        'None recorded'}
+                    </td>
+                    <td>
+                      {profile.designations.map((designation) => designation.list).join('; ') ||
+                        'None recorded'}
+                    </td>
+                    <td>
+                      {profile.designations.map((designation) => designation.date).join('; ') ||
+                        'None recorded'}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ))
+    }
+
+    <div class="note">
+      <p>
+        Every profile carries a link to our correction and removal process. Read the
+        <a href="/corrections/">correction and removal process</a>.
+      </p>
+    </div>
+  </div>
+</Base>
