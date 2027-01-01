@@ -1,0 +1,29 @@
+{
+  "number": 2,
+  "slug": "farfour-martyred-al-aqsa-tv-2007",
+  "title": "Farfour \"martyred\" on Al-Aqsa TV, Gaza City, June 29, 2007",
+  "entryType": "INCIDENT",
+  "dateText": "June 29, 2007",
+  "place": "Gaza City",
+  "country": "Gaza Strip",
+  "countryCode": "PS",
+  "description": "On the final episode of the Hamas Al-Aqsa TV children's program Tomorrow's Pioneers, the costumed mouse character Farfour was shown being beaten to death by an actor playing an Israeli interrogator after refusing to hand over land documents. The child host announced that Farfour had been martyred defending his land. Documented by MEMRI (TV clip 1497) and reported the same day by the Associated Press.",
+  "sources": [
+    {
+      "name": "CBS News (Associated Press), Hamas TV mouse killed by \"Israeli\" (June 29, 2007)",
+      "url": "https://www.cbsnews.com/news/hamas-tv-mouse-killed-by-israeli/",
+      "archivedUrl": "https://web.archive.org/web/20210526021412/https://www.cbsnews.com/news/hamas-tv-mouse-killed-by-israeli/",
+      "archiveDate": "2021-05-26",
+      "verification": "reporting verified",
+      "note": "The same-day Associated Press report."
+    },
+    {
+      "name": "BBC News, Hamas 'Mickey Mouse' killed off (June 30, 2007)",
+      "url": "http://news.bbc.co.uk/1/hi/world/middle_east/6257594.stm",
+      "archivedUrl": "https://web.archive.org/web/20241215143702/http://news.bbc.co.uk/1/hi/world/middle_east/6257594.stm",
+      "archiveDate": "2024-12-15",
+      "verification": "reporting verified"
+    }
+  ],
+  "lastVerified": "2027-01-01"
+}

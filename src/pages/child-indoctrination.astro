@@ -1,0 +1,123 @@
+---
+import Base from '../layouts/Base.astro';
+import {
+  getAllIncidents,
+  incidentCounts,
+  incidentHref,
+  incidentTypeLabel,
+} from '../lib/incidents';
+
+const incidents = getAllIncidents();
+const counts = incidentCounts(incidents);
+const countries = new Set(incidents.map((item) => item.country));
+---
+
+<Base
+  title="Child Indoctrination"
+  description="A documented list of children taught or performing jihadist, martyrdom or anti-Western content, with a named source for every entry."
+>
+  <div class="page page--wide">
+    <p class="page__eyebrow">Documented record</p>
+    <h1>Child Indoctrination</h1>
+    <p class="lede">
+      A documented list of children taught or performing jihadist, martyrdom or
+      anti-Western content. Each entry is tied to a named, checkable source.
+    </p>
+
+    <div class="note" role="note" aria-label="Entry count">
+      <p>
+        <strong>{counts.total} entries:</strong>
+        {counts.incidents} incident records, {counts.programs} programs,
+        {counts.contested} contested translation entry, and {counts.anchors} cross-reference.
+        Entries cover {countries.size} countries and territories.
+        {counts.withCategoryNote} entries carry a category note.
+      </p>
+      <p class="muted">
+        The research file header says 18 entries. The method note and the list show
+        {counts.total}. This page uses {counts.total}.
+      </p>
+    </div>
+
+    <p>
+      An entry appears only where a named, checkable source documented it. Descriptions
+      are factual. No graphic imagery, no raw propaganda uploads, and no video stills
+      from monitoring groups are used on this site. Where a translation is contested,
+      the entry is marked CONTESTED and the line is not quoted as settled.
+    </p>
+    <p>
+      Entry 1 is the Philadelphia anchor case. It is documented in
+      INSTITUTIONS-MASTER.md, entry 1, and is not duplicated here. The entry page holds
+      a short cross-reference note.
+    </p>
+
+    <h2>Media</h2>
+    <p>
+      The section uses a limited set of images: one collected documentary photograph
+      that fits a place, and two editorial charts built from the numbers in this list.
+      Entries without a licensed photograph show a clean text card instead. See the
+      media plan in <code>docs/CHILD-INDOCTRINATION-MEDIA.md</code> for what media is
+      still needed.
+    </p>
+
+    <div class="incident-charts">
+      <figure class="incident-chart">
+        <img
+          src="/images/incidents/chart-entries-by-country.svg"
+          alt="Bar chart of the 19 entries by country and territory. Gaza Strip has 8 entries, West Bank 3, and West Bank and Gaza, United States, Syria and Iraq, Yemen, Lebanon, Iran, Austria and Germany have 1 each."
+          width="720"
+          height="460"
+          loading="lazy"
+        />
+        <figcaption>
+          <strong>Entries by country and territory.</strong> Editorial chart by
+          IslamFatigue, built from the 19 entries in this list. Figures count entries,
+          not incidents, because a program can cover more than one place.
+        </figcaption>
+      </figure>
+      <figure class="incident-chart">
+        <img
+          src="/images/incidents/chart-entries-by-type.svg"
+          alt="Bar chart of the 19 entries by type: 10 incidents, 7 programs, 1 contested translation entry and 1 anchor cross-reference."
+          width="720"
+          height="300"
+          loading="lazy"
+        />
+        <figcaption>
+          <strong>Entries by type.</strong> Editorial chart by IslamFatigue, built from
+          the 19 entries in this list.
+        </figcaption>
+      </figure>
+    </div>
+
+    <h2>Entries</h2>
+    <ol class="incident-list">
+      {
+        incidents.map((incident) => (
+          <li class="incident-card">
+            <p class="incident-card__eyebrow">
+              Entry {incident.number} · {incidentTypeLabel(incident.entryType)}
+            </p>
+            <h3 class="incident-card__title">
+              <a href={incidentHref(incident)}>{incident.title}</a>
+            </h3>
+            <p class="incident-card__meta muted">
+              <span>{incident.dateText}</span>
+              <span aria-hidden="true"> · </span>
+              <span>{incident.place}</span>
+              <span aria-hidden="true"> · </span>
+              <span>{incident.country}</span>
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="note">
+      <p>
+        <strong>Correction and removal:</strong> If a claim no longer meets the evidence
+        standard, we correct it or remove it. Read the
+        <a href="/corrections/">correction and removal process</a>.
+      </p>
+    </div>
+  </div>
+</Base>
