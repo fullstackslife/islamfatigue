@@ -515,3 +515,55 @@ tbody tr:nth-child(even) {
 tbody tr:hover {
   background: #eee7d6;
 }
+
+/* Tiered evidence (Government Failure) */
+
+.tier-stack {
+  display: grid;
+  gap: 1rem;
+  margin-block: 1.5rem 2rem;
+}
+
+.tier {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-inline-start: 5px solid var(--accent);
+  border-radius: 0.5rem;
+  padding-block: 1.15rem;
+  padding-inline: 1.25rem;
+}
+
+.tier__label {
+  margin: 0 0 0.3rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.tier h3 {
+  margin-block: 0 0.6rem;
+}
+
+.tier p:last-child {
+  margin-block-end: 0;
+}
+
+.tier--charged {
+  border-inline-start-color: #9a6b00;
+  border-inline-start-style: dashed;
+}
+
+.tier--charged .tier__label {
+  color: #7c5600;
+}
+
+.tier--estimate {
+  border-inline-start-color: var(--muted);
+  border-inline-start-style: dotted;
+}
+
+.tier--estimate .tier__label {
+  color: var(--muted);
+}
