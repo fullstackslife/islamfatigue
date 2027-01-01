@@ -3,6 +3,7 @@ const sections = [
   { href: '/individuals/', label: 'Individuals' },
   { href: '/organizations/', label: 'Organizations' },
   { href: '/designations/', label: 'Designations' },
+  { href: '/boycott/', label: 'Boycott' },
   { href: '/ideology/', label: 'Ideology' },
   { href: '/how-it-spreads/', label: 'How It Spreads' },
   { href: '/child-indoctrination/', label: 'Child Indoctrination' },
@@ -10,6 +11,7 @@ const sections = [
   { href: '/submit-a-tip/', label: 'Submit a Tip' },
   { href: '/about/', label: 'About' },
   { href: '/standards/', label: 'Standards' },
+  { href: '/support/', label: 'Support' },
 ];
 
 const currentPath = Astro.url.pathname;
@@ -21,21 +23,17 @@ const currentPath = Astro.url.pathname;
     <nav class="site-nav" aria-label="Main">
       <ul>
         {
-          sections.map((item) => {
-            const isCurrent = currentPath === item.href;
-            const isSection = !isCurrent && currentPath.startsWith(item.href);
-            return (
-              <li>
-                <a
-                  href={item.href}
-                  aria-current={isCurrent ? 'page' : undefined}
-                  class={isSection ? 'is-active' : undefined}
-                >
-                  {item.label}
-                </a>
-              </li>
-            );
-          })
+          sections.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class={currentPath !== item.href && currentPath.startsWith(item.href) ? 'nav-section' : undefined}
+                aria-current={currentPath === item.href ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
         }
       </ul>
     </nav>
