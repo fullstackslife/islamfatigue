@@ -1,0 +1,477 @@
+---
+import Base from '../layouts/Base.astro';
+
+interface KpiItem {
+  value: string;
+  label: string;
+  href: string;
+}
+
+interface DirectoryEntry {
+  title: string;
+  href: string;
+  category: 'Archive' | 'Research' | 'Boycott' | 'Methodology';
+  count?: string;
+  summary: string;
+  keywords: string;
+  span?: 'wide' | 'normal';
+}
+
+const kpis: KpiItem[] = [
+  {
+    value: '59',
+    label: 'designated organizations profiled, each with its US State Department designation record',
+    href: '/organizations/',
+  },
+  {
+    value: '88',
+    label: 'attacks cataloged, from the 1998 embassy bombings to today',
+    href: '/reports/',
+  },
+  {
+    value: '15,365+',
+    label: 'killed documented, the documented floor from the attacks catalog',
+    href: '/reports/',
+  },
+  {
+    value: '37',
+    label: "halal-certified companies listed for boycott, from the certifiers' own registers",
+    href: '/boycott/',
+  },
+];
+
+const archiveEntries: DirectoryEntry[] = [
+  {
+    title: 'Organizations',
+    href: '/organizations/',
+    category: 'Archive',
+    count: '59 profiled',
+    summary:
+      'US State Department designated organizations with structured public-record profiles and designation timelines.',
+    keywords: 'organizations groups fto state department designated terror catalog',
+    span: 'wide',
+  },
+  {
+    title: 'Reports',
+    href: '/reports/',
+    category: 'Archive',
+    count: '88 attacks · 15,365+ killed',
+    summary:
+      'Attacks cataloged from the 1998 embassy bombings to today, recording the documented floor of casualties.',
+    keywords: 'reports attacks timeline casualties killed 1998 embassy bombings',
+    span: 'wide',
+  },
+  {
+    title: 'Individuals',
+    href: '/individuals/',
+    category: 'Archive',
+    summary:
+      'Documented profiles of individuals spreading hate, inciting violence, or supporting designated organizations.',
+    keywords: 'individuals profiles clerics leaders public record',
+  },
+  {
+    title: 'Designations',
+    href: '/designations/',
+    category: 'Archive',
+    summary:
+      'Official designation records organized in a structured reference table for direct verification.',
+    keywords: 'designations table us state department sanctions records',
+  },
+  {
+    title: 'Ideology',
+    href: '/ideology/',
+    category: 'Research',
+    summary:
+      'The lead ideology analysis examining doctrine, public statements, and primary-source documentation.',
+    keywords: 'ideology doctrine analysis article case primary sources',
+  },
+  {
+    title: 'How It Spreads',
+    href: '/how-it-spreads/',
+    category: 'Research',
+    summary:
+      'How radical Islamist movements organize, fundraise, and expand reach through public institutions.',
+    keywords: 'how it spreads networks funding dawah expansion influence',
+  },
+  {
+    title: 'Child Indoctrination',
+    href: '/child-indoctrination/',
+    category: 'Research',
+    summary:
+      'Documented cases of youth targeting, curricula, and ideological exposure drawn from public records.',
+    keywords: 'child indoctrination youth education curriculum schools',
+  },
+  {
+    title: 'Government Failure',
+    href: '/government-failure/',
+    category: 'Research',
+    summary:
+      'Where enforcement, oversight, and public institutions failed to act on documented warning signs.',
+    keywords: 'government failure policy enforcement oversight institutions',
+  },
+];
+
+const searchEntries: DirectoryEntry[] = [
+  ...archiveEntries,
+  {
+    title: 'Boycott',
+    href: '/boycott/',
+    category: 'Boycott',
+    count: '37 companies',
+    summary:
+      "Companies that pay for halal certification, listed directly from the certifiers' own registers.",
+    keywords: 'boycott halal certified companies directory consumer registers',
+  },
+  {
+    title: 'About',
+    href: '/about/',
+    category: 'Methodology',
+    summary: 'Mission, scope, and editorial overview of IslamFatigue.xyz.',
+    keywords: 'about mission overview editorial scope',
+  },
+  {
+    title: 'Standards',
+    href: '/standards/',
+    category: 'Methodology',
+    summary: 'Evidence standard, sourcing requirements, and verification policy.',
+    keywords: 'standards evidence methodology verification citations policy',
+  },
+  {
+    title: 'Submit a Tip',
+    href: '/submit-a-tip/',
+    category: 'Methodology',
+    summary: 'Share public-record leads, primary sources, or documentation for review.',
+    keywords: 'submit tip lead source report contribute',
+  },
+  {
+    title: 'Support',
+    href: '/support/',
+    category: 'Methodology',
+    summary: 'Support independent public-record archiving and research maintenance.',
+    keywords: 'support donate fund sustain archive',
+  },
+];
+
+const categories = ['All', 'Archive', 'Research', 'Boycott', 'Methodology'] as const;
+---
+
+<Base
+  title="IslamFatigue"
+  description="IslamFatigue is a catalog of radical Islamist individuals and organizations worldwide, grounded in public records."
+>
+  <section class="hero-band">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">PUBLIC RECORD, DOCUMENTED</p>
+        <h1 class="hero-title">We follow the evidence, in public.</h1>
+        <p class="hero-lead">
+          IslamFatigue is a catalog of radical Islamist individuals and organizations worldwide.
+          We cover only what a public record shows: spreading hate, inciting violence, or
+          supporting designated terrorist organizations.
+        </p>
+        <div class="hero-ctas">
+          <a href="/organizations/" class="btn btn-primary">Browse the organizations</a>
+          <a href="/ideology/" class="btn btn-secondary">Read the ideology case</a>
+        </div>
+      </div>
+
+      <figure class="hero-figure">
+        <img
+          src="/images/generated/ILLUSTRATION-hero-cage-shadow-over-free-city.webp"
+          alt="Illustration of a free city in daylight, with a courthouse, a page of the Constitution, and schoolgirls carrying books, while a black banner on a tower casts a cage-shaped shadow across the street"
+          width="2048"
+          height="1152"
+          loading="eager"
+          decoding="async"
+        />
+        <figcaption>
+          Illustration: a black banner casts a cage-shaped shadow over a free city. Generated
+          illustration, not a photograph.
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="wrap kpi-strip" aria-label="Catalog statistics">
+      {kpis.map((item) => (
+        <a href={item.href} class="kpi-card">
+          <span class="kpi-value">{item.value}</span>
+          <span class="kpi-label">{item.label}</span>
+          <span class="kpi-cta" aria-hidden="true">View record →</span>
+        </a>
+      ))}
+    </div>
+
+    <div class="wrap status-strip">
+      <p>
+        Every published entry meets our <a href="/standards/">evidence standard</a> before going
+        live, with primary-source citations linked in the public record.
+      </p>
+    </div>
+  </section>
+
+  <section class="search-section" aria-label="Search the catalog">
+    <div class="wrap">
+      <div class="search-shell" data-site-search>
+        <div class="search-bar-row">
+          <label for="catalog-search" class="sr-only">Search catalog sections and records</label>
+          <input
+            id="catalog-search"
+            type="search"
+            class="search-input"
+            placeholder="Search sections, designations, attacks, ideology, or boycott directory…"
+            autocomplete="off"
+            data-search-input
+          />
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        </div>
+
+        <div class="filter-pills" role="group" aria-label="Filter by category">
+          {categories.map((cat) => (
+            <button
+              type="button"
+              class:list={['filter-pill', { 'is-active': cat === 'All' }]}
+              data-filter-pill={cat}
+              aria-pressed={cat === 'All' ? 'true' : 'false'}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        <div class="search-results" data-search-results hidden>
+          <p class="search-meta" data-search-meta></p>
+          <ul class="search-list">
+            {searchEntries.map((entry) => (
+              <li
+                class="search-item"
+                data-search-item
+                data-category={entry.category}
+                data-haystack={`${entry.title} ${entry.category} ${entry.summary} ${entry.keywords}`.toLowerCase()}
+              >
+                <a href={entry.href} class="search-item-link">
+                  <div class="search-item-top">
+                    <span class="search-item-title">{entry.title}</span>
+                    <span class:list={['tag', `tag-${entry.category.toLowerCase()}`]}>
+                      {entry.category}
+                    </span>
+                    {entry.count && <span class="count-badge">{entry.count}</span>}
+                  </div>
+                  <p class="search-item-desc">{entry.summary}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p class="search-empty" data-search-empty hidden>
+            No matching sections found. Try searching for <code>organizations</code>,
+            <code>reports</code>, <code>ideology</code>, or <code>boycott</code>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="archive-section" aria-labelledby="archive-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker section-kicker-archive">Counter-Extremism &amp; Public Record</p>
+          <h2 id="archive-heading">Public Record Archive</h2>
+        </div>
+        <p class="section-sub">
+          Designated entities, documented attacks, ideology analysis, and institutional oversight
+          records.
+        </p>
+      </div>
+
+      <div class="bento-grid">
+        {archiveEntries.map((entry) => (
+          <a
+            href={entry.href}
+            class:list={['bento-card', { 'bento-card-wide': entry.span === 'wide' }]}
+          >
+            <div class="bento-meta">
+              <span class:list={['tag', `tag-${entry.category.toLowerCase()}`]}>
+                {entry.category}
+              </span>
+              {entry.count && <span class="count-badge">{entry.count}</span>}
+            </div>
+            <h3>{entry.title}</h3>
+            <p>{entry.summary}</p>
+            <span class="card-arrow" aria-hidden="true">Open section →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="boycott-section" aria-labelledby="boycott-heading">
+    <div class="wrap">
+      <div class="boycott-banner">
+        <div class="boycott-copy">
+          <p class="section-kicker section-kicker-boycott">Separate Consumer Directory</p>
+          <h2 id="boycott-heading">Consumer Boycott Directory</h2>
+          <p>
+            Maintained separately from the designated-entity archive above. This directory tracks
+            companies that pay for halal certification, sourced strictly from the certifiers' own
+            public registers.
+          </p>
+          <div class="boycott-actions">
+            <a href="/boycott/" class="btn btn-boycott">Open Boycott Directory →</a>
+            <span class="count-badge count-badge-boycott">37 companies listed</span>
+          </div>
+        </div>
+        <div class="boycott-scope-box">
+          <p class="scope-title">Scope boundary</p>
+          <p>
+            Listing in the consumer boycott directory indicates paid halal certification on a
+            certifier's register. It does <strong>not</strong> allege a terrorist designation or
+            criminal conduct.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="evidence-section" aria-labelledby="photos-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker section-kicker-archive">Documentary Record</p>
+          <h2 id="photos-heading">The record, in photographs</h2>
+        </div>
+      </div>
+
+      <div class="photo-grid">
+        <figure class="photo-card">
+          <img
+            src="/images/collected/ground-zero-fema-2001.jpg"
+            alt="Debris and the ruined World Trade Center site at Ground Zero, with US flags, 17 days after the September 11 attacks"
+            width="1920"
+            height="1251"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            World Trade Center site at Ground Zero, 17 days after the September 11 attacks (FEMA,
+            2001).
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card">
+          <img
+            src="/images/collected/raqqa-after-isis-sdf-street-2017.jpg"
+            alt="Syrian Democratic Forces members in a rubble-filled street in Raqqa after the battle to retake the city from ISIS"
+            width="1275"
+            height="715"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            Syrian Democratic Forces in Raqqa following the battle to retake the city from ISIS
+            (2017).
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="start-section" aria-labelledby="start-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker section-kicker-method">Methodology &amp; Contribution</p>
+          <h2 id="start-heading">Start here</h2>
+        </div>
+        <p class="section-sub">
+          Read the mission, the evidence standard, and the correction and removal process.
+        </p>
+      </div>
+
+      <div class="utility-grid">
+        <a href="/about/" class="utility-card">
+          <h3>About</h3>
+          <p>Mission, scope, and editorial overview.</p>
+        </a>
+        <a href="/standards/" class="utility-card">
+          <h3>Standards</h3>
+          <p>Evidence threshold and sourcing rules.</p>
+        </a>
+        <a href="/submit-a-tip/" class="utility-card">
+          <h3>Submit a Tip</h3>
+          <p>Send public-record leads or primary documents.</p>
+        </a>
+        <a href="/support/" class="utility-card utility-card-accent">
+          <h3>Support</h3>
+          <p>Help keep the public archive online and maintained.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const shell = document.querySelector<HTMLElement>('[data-site-search]');
+  if (shell) {
+    const input = shell.querySelector<HTMLInputElement>('[data-search-input]');
+    const pills = Array.from(shell.querySelectorAll<HTMLButtonElement>('[data-filter-pill]'));
+    const resultsBox = shell.querySelector<HTMLElement>('[data-search-results]');
+    const items = Array.from(shell.querySelectorAll<HTMLLIElement>('[data-search-item]'));
+    const meta = shell.querySelector<HTMLElement>('[data-search-meta]');
+    const empty = shell.querySelector<HTMLElement>('[data-search-empty]');
+
+    let activeCategory = 'All';
+
+    const applyFilter = () => {
+      const query = (input?.value ?? '').trim().toLowerCase();
+      const shouldShow = query.length > 0 || activeCategory !== 'All';
+
+      if (resultsBox) resultsBox.hidden = !shouldShow;
+      if (!shouldShow) return;
+
+      let visibleCount = 0;
+      for (const item of items) {
+        const cat = item.dataset.category ?? '';
+        const haystack = item.dataset.haystack ?? '';
+        const matchesCat = activeCategory === 'All' || cat === activeCategory;
+        const matchesQuery = query.length === 0 || haystack.includes(query);
+        const visible = matchesCat && matchesQuery;
+        item.hidden = !visible;
+        if (visible) visibleCount += 1;
+      }
+
+      if (meta) {
+        meta.textContent = `${visibleCount} ${visibleCount === 1 ? 'section' : 'sections'} matching${
+          activeCategory !== 'All' ? ` · ${activeCategory}` : ''
+        }${query ? ` · "${query}"` : ''}`;
+      }
+      if (empty) empty.hidden = visibleCount > 0;
+    };
+
+    input?.addEventListener('input', applyFilter);
+
+    for (const pill of pills) {
+      pill.addEventListener('click', () => {
+        activeCategory = pill.dataset.filterPill ?? 'All';
+        for (const p of pills) {
+          const isCurrent = p === pill;
+          p.classList.toggle('is-active', isCurrent);
+          p.setAttribute('aria-pressed', String(isCurrent));
+        }
+        applyFilter();
+      });
+    }
+
+    document.addEventListener('keydown', (event) => {
+      const activeTag = document.activeElement?.tagName;
+      if (
+        event.key === '/' &&
+        activeTag !== 'INPUT' &&
+        activeTag !== 'TEXTAREA' &&
+        activeTag !== 'SELECT'
+      ) {
+        event.preventDefault();
+        input?.focus();
+      }
+    });
+  }
+</script>
