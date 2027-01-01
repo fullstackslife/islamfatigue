@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="chart-title chart-desc" width="720" height="300">
   <title id="chart-title">Entries by type</title>
-  <desc id="chart-desc">Bar chart of the 19 Child Indoctrination entries by type. Incidents: 10. Programs: 7. Contested translation: 1. Anchor cross-reference: 1.</desc>
+  <desc id="chart-desc">Bar chart of the 19 Child Indoctrination entries by type. Incidents: 11. Programs: 7. Contested translation: 1.</desc>
   <rect width="720" height="300" fill="#ffffff"/>
   <text x="24" y="34" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="18" font-weight="700" fill="#1c1b19">Entries by type</text>
   <text x="24" y="56" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="13" fill="#5b574f">19 entries in the Child Indoctrination list. Editorial chart by IslamFatigue.</text>
 
   <g font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="14" fill="#1c1b19">
     <text x="196" y="102" text-anchor="end">Incidents</text>
-    <rect x="208" y="86" width="400" height="26" rx="3" fill="#14532d"/>
-    <text x="620" y="104" font-weight="700">10</text>
+    <rect x="208" y="86" width="440" height="26" rx="3" fill="#14532d"/>
+    <text x="660" y="104" font-weight="700">11</text>
 
     <text x="196" y="150" text-anchor="end">Programs</text>
     <rect x="208" y="134" width="280" height="26" rx="3" fill="#14532d"/>
@@ -18,8 +18,5 @@
     <rect x="208" y="182" width="40" height="26" rx="3" fill="#14532d"/>
     <text x="260" y="200" font-weight="700">1</text>
 
-    <text x="196" y="246" text-anchor="end">Anchor cross-reference</text>
-    <rect x="208" y="230" width="40" height="26" rx="3" fill="#14532d"/>
-    <text x="260" y="248" font-weight="700">1</text>
   </g>
 </svg>
