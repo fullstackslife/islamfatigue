@@ -145,6 +145,20 @@ const emptyMessage =
       }
     };
 
+    // Apply family, region or category values from the URL query string.
+    const params = new URLSearchParams(window.location.search);
+    const setFromParam = (select: HTMLSelectElement | null, key: string) => {
+      if (!select) return;
+      const value = params.get(key);
+      if (!value) return;
+      if (Array.from(select.options).some((option) => option.value === value)) {
+        select.value = value;
+      }
+    };
+    setFromParam(family, 'family');
+    setFromParam(region, 'region');
+    setFromParam(category, 'category');
+
     form?.addEventListener('submit', (event) => event.preventDefault());
     form?.addEventListener('input', apply);
     form?.addEventListener('change', apply);
