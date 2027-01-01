@@ -138,3 +138,32 @@ Twelve certifier marks used in the "Know the Marks" section of the boycott page.
 - `public/images/marks/iswa.png` - ISWA Halal Certification Department, USA Halal Chamber of Commerce. Source: certifier's own mark, used to identify the certifier (nominative use).
 - `public/images/marks/jakim.png` - JAKIM, Department of Islamic Development Malaysia. Source: certifier's own mark, used to identify the certifier (nominative use).
 - `public/images/marks/muis.png` - MUIS, Islamic Religious Council of Singapore. Source: certifier's own mark, used to identify the certifier (nominative use).
+
+---
+
+## Child Indoctrination media (added 2027-01-01)
+
+## C1. chart-entries-by-country.svg (720x460)
+- Path: public/images/incidents/chart-entries-by-country.svg
+- Shows: Editorial horizontal bar chart of the 19 Child Indoctrination entries by country and territory. Gaza Strip 8, West Bank 3, West Bank and Gaza 1, United States 1, Syria and Iraq 1, Yemen 1, Lebanon 1, Iran 1, Austria 1, Germany 1.
+- Source of numbers: the 19 entries in CHILD-INDOCTRINATION-INCIDENTS.md.
+- License: Original work created for IslamFatigue. No third-party content.
+- Credit line to publish: IslamFatigue, editorial chart built from the 19 entries in the list.
+- Supports: /child-indoctrination/ page.
+- Rules check: chart only, no people, no graphic content.
+
+## C2. chart-entries-by-type.svg (720x300)
+- Path: public/images/incidents/chart-entries-by-type.svg
+- Shows: Editorial horizontal bar chart of the 19 Child Indoctrination entries by type. Incidents 10, Programs 7, Contested translation 1, Anchor cross-reference 1.
+- Source of numbers: the 19 entries in CHILD-INDOCTRINATION-INCIDENTS.md and its method note.
+- License: Original work created for IslamFatigue. No third-party content.
+- Credit line to publish: IslamFatigue, editorial chart built from the 19 entries in the list.
+- Supports: /child-indoctrination/ page.
+- Rules check: chart only, no people, no graphic content.
+
+## C3. raqqa-after-isis-sdf-street-2017.jpg (collected, existing entry 1)
+- Reused from the collected library (see entry 1 above).
+- License: Public domain (VOA, US government).
+- Credit line to publish: VOA / US government, public domain, via Wikimedia Commons.
+- Supports: /child-indoctrination/isis-cubs-of-the-caliphate-2014-2017/ entry 14.
+- Caption on the page states that the photo shows the city of Raqqa and does not show a training site or any child.

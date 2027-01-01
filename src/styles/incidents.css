@@ -1,0 +1,146 @@
+/* Child Indoctrination section */
+
+.incident-charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-block: 1.25rem 2rem;
+}
+
+.incident-chart,
+.incident-figure {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  padding-block: 1rem;
+  padding-inline: 1rem;
+}
+
+.incident-chart img,
+.incident-figure img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: 0.375rem;
+}
+
+.incident-chart figcaption,
+.incident-figure figcaption {
+  margin-block-start: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.incident-credit {
+  display: block;
+  margin-block-start: 0.35rem;
+  font-size: 0.85rem;
+}
+
+.incident-list {
+  list-style: none;
+  margin: 1rem 0 2rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  gap: 1rem;
+}
+
+.incident-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  padding-block: 1rem;
+  padding-inline: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.incident-card:hover {
+  border-color: var(--accent);
+}
+
+.incident-card__eyebrow {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.incident-card__title {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.incident-card__title a {
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.incident-card__title a:hover {
+  text-decoration: underline;
+  color: var(--accent);
+}
+
+.incident-card__meta {
+  margin: 0;
+}
+
+.incident-media-card {
+  background: var(--surface);
+  border: 1px dashed var(--line);
+  border-radius: 0.5rem;
+  padding-block: 1rem;
+  padding-inline: 1.1rem;
+  color: var(--muted);
+}
+
+.incident-media-card__label {
+  margin: 0 0 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.incident-media-card p:last-child {
+  margin-block-end: 0;
+}
+
+.incident-sources {
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.incident-source {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  padding-block: 0.75rem;
+  padding-inline: 1rem;
+}
+
+.incident-source p {
+  margin: 0 0 0.25rem;
+}
+
+.incident-source p:last-child {
+  margin-block-end: 0;
+}
+
+.incident-source__name {
+  font-weight: 600;
+}
+
+.incident-source__links {
+  font-size: 0.95rem;
+}

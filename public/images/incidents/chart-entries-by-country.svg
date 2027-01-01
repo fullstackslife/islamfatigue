@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" role="img" aria-labelledby="chart-title chart-desc" width="720" height="460">
+  <title id="chart-title">Entries by country and territory</title>
+  <desc id="chart-desc">Bar chart of the 19 Child Indoctrination entries by country and territory. Gaza Strip: 8. West Bank: 3. West Bank and Gaza: 1. United States: 1. Syria and Iraq: 1. Yemen: 1. Lebanon: 1. Iran: 1. Austria: 1. Germany: 1.</desc>
+  <rect width="720" height="460" fill="#ffffff"/>
+  <text x="24" y="34" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="18" font-weight="700" fill="#1c1b19">Entries by country and territory</text>
+  <text x="24" y="56" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="13" fill="#5b574f">19 entries in the Child Indoctrination list. Editorial chart by IslamFatigue.</text>
+
+  <g font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="14" fill="#1c1b19">
+    <text x="196" y="92" text-anchor="end">Gaza Strip</text>
+    <rect x="208" y="76" width="440" height="22" rx="3" fill="#14532d"/>
+    <text x="660" y="92" font-weight="700">8</text>
+
+    <text x="196" y="130" text-anchor="end">West Bank</text>
+    <rect x="208" y="114" width="165" height="22" rx="3" fill="#14532d"/>
+    <text x="385" y="130" font-weight="700">3</text>
+
+    <text x="196" y="168" text-anchor="end">West Bank and Gaza</text>
+    <rect x="208" y="152" width="55" height="22" rx="3" fill="#14532d"/>
+    <text x="275" y="168" font-weight="700">1</text>
+
+    <text x="196" y="206" text-anchor="end">United States</text>
+    <rect x="208" y="190" width="55" height="22" rx="3" fill="#14532d"/>
+    <text x="275" y="206" font-weight="700">1</text>
+
+    <text x="196" y="244" text-anchor="end">Syria and Iraq</text>
+    <rect x="208" y="228" width="55" height="22" rx="3" fill="#14532d"/>
+    <text x="275" y="244" font-weight="700">1</text>
+
+    <text x="196" y="282" text-anchor="end">Yemen</text>
+    <rect x="208" y="266" width="55" height="22" rx="3" fill="#14532d"/>
+    <text x="275" y="282" font-weight="700">1</text>
+
+    <text x="196" y="320" text-anchor="end">Lebanon</text>
+    <rect x="208" y="304" width="55" height="22" rx="3" fill="#14532d"/>
+    <text x="275" y="320" font-weight="700">1</text>
+
+    <text x="196" y="358" text-anchor="end">Iran</text>
+    <rect x="208" y="342" width="55" height="22" rx="3" fill="#14532d"/>
+    <text x="275" y="358" font-weight="700">1</text>
+
+    <text x="196" y="396" text-anchor="end">Austria</text>
+    <rect x="208" y="380" width="55" height="22" rx="3" fill="#14532d"/>
+    <text x="275" y="396" font-weight="700">1</text>
+
+    <text x="196" y="434" text-anchor="end">Germany</text>
+    <rect x="208" y="418" width="55" height="22" rx="3" fill="#14532d"/>
+    <text x="275" y="434" font-weight="700">1</text>
+  </g>
+</svg>
