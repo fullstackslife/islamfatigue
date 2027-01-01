@@ -6,7 +6,7 @@
   "description": "IslamFatigue.xyz: a documented catalog of radical Islamist individuals and organizations.",
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "npm run lint:copy",
+    "prebuild": "npm run lint:copy && npm run validate:content",
     "build": "astro build",
     "preview": "astro preview",
     "lint:copy": "node scripts/lint-public-copy.mjs",
