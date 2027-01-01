@@ -1,0 +1,200 @@
+---
+import type { Profile } from '../schemas/profile';
+import { familyLabel } from '../lib/profiles';
+
+interface Props {
+  profile: Profile;
+}
+
+const { profile } = Astro.props;
+const kindLabel = profile.kind === 'organization' ? 'Organization' : 'Individual';
+const kindIndex = profile.kind === 'organization' ? '/organizations/' : '/individuals/';
+const family = familyLabel(profile.family);
+const isMuslimBrotherhoodFamily = profile.family === 'muslim-brotherhood-and-hamas';
+---
+
+<article class="profile">
+  <p class="page__eyebrow">
+    {kindLabel} profile · <a href={kindIndex}>{kindIndex === '/organizations/' ? 'All organizations' : 'All individuals'}</a>
+  </p>
+  <h1>{profile.name.display}</h1>
+
+  {
+    profile.name.original || profile.name.transliteration ? (
+      <p class="profile__original" lang={profile.name.language}>
+        {profile.name.original}
+        {profile.name.original && profile.name.transliteration ? ' · ' : ''}
+        {profile.name.transliteration}
+      </p>
+    ) : null
+  }
+
+  <p class="lede">{profile.summary}</p>
+
+  <dl class="profile-facts">
+    <div>
+      <dt>Name and aliases</dt>
+      <dd>
+        <span>{profile.name.display}</span>
+        {
+          profile.aliases.length > 0 ? (
+            <ul class="alias-list">
+              {profile.aliases.map((alias) => (
+                <li>{alias}</li>
+              ))}
+            </ul>
+          ) : (
+            <span class="muted">No other recorded names.</span>
+          )
+        }
+      </dd>
+    </div>
+    <div>
+      <dt>Family</dt>
+      <dd>
+        <a href={`/organizations/?family=${profile.family}`}>{family}</a>
+      </dd>
+    </div>
+    <div>
+      <dt>Region</dt>
+      <dd>{profile.region}</dd>
+    </div>
+    <div>
+      <dt>Category tags</dt>
+      <dd>
+        <ul class="tag-list">
+          {profile.categories.map((category) => (
+            <li class="tag">{category}</li>
+          ))}
+        </ul>
+      </dd>
+    </div>
+    <div>
+      <dt>Status</dt>
+      <dd>{profile.status}</dd>
+    </div>
+    <div>
+      <dt>Last verified</dt>
+      <dd>{profile.lastVerified}</dd>
+    </div>
+  </dl>
+
+  <h2>Designation record</h2>
+  {
+    profile.designations.length > 0 ? (
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Government</th>
+              <th scope="col">List</th>
+              <th scope="col">Date</th>
+              <th scope="col">Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            {profile.designations.map((designation) => (
+              <tr>
+                <td>{designation.government}</td>
+                <td>{designation.list}</td>
+                <td>{designation.date}</td>
+                <td>
+                  {designation.sourceUrl ? (
+                    <a href={designation.sourceUrl} rel="noopener noreferrer">
+                      Official list
+                    </a>
+                  ) : (
+                    <span class="muted">Not recorded</span>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    ) : (
+      <p>No government designations are recorded for this profile.</p>
+    )
+  }
+
+  {
+    isMuslimBrotherhoodFamily ? (
+      <div class="note">
+        <p>
+          <strong>Note:</strong> The Egyptian Muslim Brotherhood parent is NOT US designated. Only the
+          listed branches are.
+        </p>
+      </div>
+    ) : null
+  }
+
+  <h2 id="evidence-log">Evidence log</h2>
+  <p class="muted">
+    Every entry below meets the <a href="/standards/">evidence standard</a>: date, quote, source link,
+    archived link and archive date. Each claim rests on at least two independent sources or one
+    archived primary source.
+  </p>
+  <ol class="evidence-list">
+    {
+      profile.evidence.map((entry) => (
+        <li class="evidence-entry">
+          <h3>
+            {entry.publisher} <span class="muted">({entry.type.replace(/-/g, ' ')})</span>
+          </h3>
+          <p class="evidence-entry__meta">
+            <span>Date: {entry.date}</span>
+            <span>Archive date: {entry.archiveDate}</span>
+            {entry.language ? <span>Language: {entry.language}</span> : null}
+          </p>
+          <blockquote class="evidence-entry__quote">{entry.quote}</blockquote>
+          {entry.originalText ? (
+            <p lang={entry.language}>
+              <strong>Original text:</strong> {entry.originalText}
+            </p>
+          ) : null}
+          {entry.translation ? (
+            <p>
+              <strong>Translation:</strong> {entry.translation}
+            </p>
+          ) : null}
+          {entry.translationSource ? (
+            <p>
+              <strong>Translation source:</strong> {entry.translationSource}
+            </p>
+          ) : null}
+          {entry.verificationSource ? (
+            <p>
+              <strong>Verification source:</strong> {entry.verificationSource}
+            </p>
+          ) : null}
+          {entry.verificationMethod ? (
+            <p>
+              <strong>Verification method:</strong> {entry.verificationMethod.replace(/-/g, ' ')}
+            </p>
+          ) : null}
+          <p class="evidence-entry__context">
+            <strong>Context:</strong> {entry.context}
+          </p>
+          <p class="evidence-entry__links">
+            <a href={entry.sourceUrl} rel="noopener noreferrer">Source link</a>
+            <span aria-hidden="true"> · </span>
+            <a href={entry.archivedUrl} rel="noopener noreferrer">Archived copy</a>
+          </p>
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="note">
+    <p>
+      <strong>Correction and removal:</strong> Every profile carries a link to our correction and
+      removal process. If a claim no longer meets the evidence standard, we correct it or remove it.
+      Read the <a href="/corrections/">correction and removal process</a>.
+    </p>
+  </div>
+
+  <p class="muted">
+    More profiles: <a href={kindIndex}>all {profile.kind === 'organization' ? 'organizations' : 'individuals'}</a>
+    and the <a href="/designations/">designations table</a>.
+  </p>
+</article>
