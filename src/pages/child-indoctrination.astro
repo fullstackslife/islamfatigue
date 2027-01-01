@@ -27,8 +27,8 @@ const countries = new Set(incidents.map((item) => item.country));
     <div class="note" role="note" aria-label="Entry count">
       <p>
         <strong>{counts.total} entries:</strong>
-        {counts.incidents} incident records, {counts.programs} programs,
-        {counts.contested} contested translation entry, and {counts.anchors} cross-reference.
+        {counts.incidents} incident records, {counts.programs} programs, and
+        {counts.contested} contested translation entry.
         Entries cover {countries.size} countries and territories.
         {counts.withCategoryNote} entries carry a category note.
       </p>
@@ -45,9 +45,9 @@ const countries = new Set(incidents.map((item) => item.country));
       the entry is marked CONTESTED and the line is not quoted as settled.
     </p>
     <p>
-      Entry 1 is the Philadelphia anchor case. It is documented in
-      INSTITUTIONS-MASTER.md, entry 1, and is not duplicated here. The entry page holds
-      a short cross-reference note.
+      Entry 1 is the Philadelphia case: children performing beheading and martyrdom
+      songs at the MAS Islamic Center in April 2019. Its entry page carries the full
+      record, including the institution's response and the city investigation.
     </p>
 
     <h2>Media</h2>
@@ -77,7 +77,7 @@ const countries = new Set(incidents.map((item) => item.country));
       <figure class="incident-chart">
         <img
           src="/images/incidents/chart-entries-by-type.svg"
-          alt="Bar chart of the 19 entries by type: 10 incidents, 7 programs, 1 contested translation entry and 1 anchor cross-reference."
+          alt="Bar chart of the 19 entries by type: 11 incidents, 7 programs and 1 contested translation entry."
           width="720"
           height="300"
           loading="lazy"
