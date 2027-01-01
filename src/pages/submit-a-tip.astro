@@ -12,15 +12,80 @@ import Base from '../layouts/Base.astro';
     <p>
       A tip creates a draft only. It never publishes anything on its own. We
       review every tip against the <a href="/standards/">evidence standard</a>.
+      Submissions go to our review inbox. We do not publish a contact email
+      address, and we never publish yours.
     </p>
     <div class="note">
       <p>
         Do not send private data. We do not publish home addresses, personal
         contacts, family details, or information about minors.
       </p>
-      <p>
-        The tip form is not built yet. It will be added in a later step.
-      </p>
     </div>
+
+    <form id="tip-form" class="site-form" novalidate>
+      <input type="hidden" name="access_key" value="b3ba843f-bb17-4ff1-89bf-59fa7b3a1153" />
+      <input type="hidden" name="subject" value="IslamFatigue Tip" />
+      <input type="hidden" name="from_name" value="IslamFatigue Tip Form" />
+      <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" />
+
+      <label>
+        Who or what is this about?
+        <input type="text" name="subject_line" required />
+      </label>
+      <label>
+        Source links (public pages, posts, or documents)
+        <textarea name="source_links" rows="4" required></textarea>
+      </label>
+      <label>
+        What should we know? (quotes, dates, context)
+        <textarea name="details" rows="6" required></textarea>
+      </label>
+      <label>
+        Your email (optional, only if you want a reply)
+        <input type="email" name="email" />
+      </label>
+      <button type="submit">Send tip</button>
+      <p class="form-status" role="status"></p>
+    </form>
   </div>
 </Base>
+
+<style>
+  .site-form { display: grid; gap: 1rem; margin-top: 1.5rem; }
+  .site-form label { display: grid; gap: 0.35rem; font-weight: 600; }
+  .site-form input[type="text"], .site-form input[type="email"], .site-form textarea {
+    font: inherit; font-weight: 400; padding: 0.55rem 0.7rem;
+    border: 1px solid #999; border-radius: 6px;
+  }
+  .site-form button {
+    font: inherit; font-weight: 700; padding: 0.65rem 1.2rem; border: 0;
+    border-radius: 6px; cursor: pointer; justify-self: start;
+    background: #7a1f1f; color: #fff;
+  }
+  .site-form .botcheck { display: none; }
+  .form-status { min-height: 1.2em; }
+</style>
+
+<script>
+  const form = document.getElementById('tip-form') as HTMLFormElement | null;
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const status = form.querySelector('.form-status') as HTMLElement;
+    status.textContent = 'Sending...';
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: new FormData(form),
+      });
+      const result = await response.json();
+      if (result.success) {
+        form.reset();
+        status.textContent = 'Tip received. We review every tip against the evidence standard before anything is published.';
+      } else {
+        status.textContent = 'The form service refused the submission. Nothing was sent. Please try again later.';
+      }
+    } catch {
+      status.textContent = 'Sending failed. Nothing was sent. Please try again later.';
+    }
+  });
+</script>
