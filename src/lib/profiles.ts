@@ -11,6 +11,10 @@ import {
 
 const PROFILES_DIR = join(process.cwd(), 'src/content/profiles');
 
+// Cache only in production builds. In dev, re-read the catalog files on every
+// call so edits to src/content/profiles/ show up without a restart.
+const isDev = Boolean(import.meta.env?.DEV);
+
 let cache: Profile[] | null = null;
 
 export function familyLabel(family: FamilyKey): string {
@@ -24,9 +28,9 @@ export function familyOrder(): readonly FamilyKey[] {
 let slugFiles: string[] | null = null;
 
 function loadProfiles(): Profile[] {
-  if (cache) return cache;
+  if (!isDev && cache) return cache;
 
-  if (!slugFiles) {
+  if (isDev || !slugFiles) {
     slugFiles = readdirSync(PROFILES_DIR)
       .filter((name) => name.endsWith('.json'))
       .sort();
@@ -45,7 +49,7 @@ function loadProfiles(): Profile[] {
   });
 
   profiles.sort((a, b) => a.name.display.localeCompare(b.name.display));
-  cache = profiles;
+  if (!isDev) cache = profiles;
   return profiles;
 }
 

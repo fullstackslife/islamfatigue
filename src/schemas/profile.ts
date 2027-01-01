@@ -64,7 +64,22 @@ const isoDate = z
   );
 
 const nonEmpty = z.string().trim().min(1, 'must not be empty');
-const url = z.string().url('must be a valid URL');
+
+// Only http:// and https:// links are allowed. z.string().url() alone accepts
+// schemes such as javascript: and data:, so the protocol is checked here.
+function isHttpUrl(value: string): boolean {
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
+const url = z
+  .string()
+  .url('must be a valid URL')
+  .refine(isHttpUrl, { message: 'must use the http:// or https:// scheme' });
 
 const bcp47 = z
   .string()
@@ -175,7 +190,16 @@ export const profileSchema = z
     status: z.enum(PROFILE_STATUSES),
     lastVerified: isoDate,
   })
-  .strict();
+  .strict()
+  .superRefine((profile, ctx) => {
+    if (profile.status === 'designated' && profile.designations.length === 0) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['designations'],
+        message: 'a profile with status "designated" requires at least one designation',
+      });
+    }
+  });
 
 export type ProfileName = z.infer<typeof nameSchema>;
 export type Designation = z.infer<typeof designationSchema>;
