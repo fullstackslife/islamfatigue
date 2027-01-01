@@ -1,0 +1,36 @@
+{
+  "number": 15,
+  "slug": "houthi-summer-camps-yemen",
+  "title": "Houthi summer camps and courses, northern Yemen, documented 2021 to 2025 (PROGRAM)",
+  "entryType": "PROGRAM",
+  "dateText": "Documented 2021 to 2025",
+  "place": "Northern Yemen",
+  "country": "Yemen",
+  "countryCode": "YE",
+  "description": "The UN Panel of Experts on Yemen reported to the Security Council that the Houthis ran summer camps in schools and a mosque where children were instructed to shout the Houthi slogan \"death to America, death to Israel, curse the Jews, victory to Islam,\" and that in one camp children as young as 7 were taught to clean weapons and evade rockets. The panel documented nearly 2,000 recruited children who died on the battlefield between January 2020 and May 2021. In June 2022 the Associated Press reported a leaked classroom video from Dhamar province showing a man teaching children the parts of an AK-47, and Houthi officials and aid workers confirmed recruitment of several hundred children, some as young as 10, in the preceding two months despite an April 2022 action plan with the UN to end the practice. The panel's October 2025 final report (S/2025/650) describes the camp system as combining ideological indoctrination, militarized education, and selective access to aid.",
+  "sources": [
+    {
+      "name": "Associated Press, UN: 2,000 children recruited by Yemen's rebels died fighting (January 30, 2022)",
+      "url": "https://apnews.com/article/middle-east-united-nations-yemen-houthis-17c3e19c239be8a2f41ee3e27469fc6e",
+      "archivedUrl": "https://web.archive.org/web/20260207012115/https://apnews.com/article/middle-east-united-nations-yemen-houthis-17c3e19c239be8a2f41ee3e27469fc6e",
+      "archiveDate": "2026-02-07",
+      "verification": "reporting verified"
+    },
+    {
+      "name": "Associated Press, In Yemen, child soldiering continues despite Houthi promise (June 16, 2022)",
+      "url": "https://apnews.com/article/politics-middle-east-sanaa-houthis-religion-5e62561f8070441412ed52d222c950e3",
+      "archivedUrl": "https://web.archive.org/web/20260410045142/https://apnews.com/article/politics-middle-east-sanaa-houthis-religion-5e62561f8070441412ed52d222c950e3",
+      "archiveDate": "2026-04-10",
+      "verification": "reporting verified",
+      "note": "The AP report places the leaked classroom video in Amran province. The research file says Dhamar province. The entry text is kept as written in the research file."
+    },
+    {
+      "name": "UN Panel of Experts on Yemen, final report S/2025/650 (October 2025)",
+      "url": "https://digitallibrary.un.org/record/4091746/files/S_2025_650-EN.pdf",
+      "archivedUrl": "https://web.archive.org/web/20261213070604/https://digitallibrary.un.org/record/4091746/files/S_2025_650-EN.pdf",
+      "archiveDate": "2026-12-13",
+      "verification": "primary verified"
+    }
+  ],
+  "lastVerified": "2027-01-01"
+}

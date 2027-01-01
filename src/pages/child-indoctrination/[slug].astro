@@ -1,0 +1,151 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getAllIncidents, incidentTypeLabel } from '../../lib/incidents';
+
+export function getStaticPaths() {
+  return getAllIncidents().map((incident) => ({
+    params: { slug: incident.slug },
+    props: { incident },
+  }));
+}
+
+const { incident } = Astro.props;
+const typeLabel = incidentTypeLabel(incident.entryType);
+const isAnchor = incident.entryType === 'ANCHOR';
+const isContested = incident.entryType === 'CONTESTED';
+---
+
+<Base title={`${incident.title} (Child Indoctrination)`} description={incident.description}>
+  <article class="incident">
+    <p class="page__eyebrow">
+      <a href="/child-indoctrination/">Child Indoctrination</a>
+      · Entry {incident.number} · {typeLabel}
+    </p>
+    <h1>{incident.title}</h1>
+
+    {
+      isContested ? (
+        <div class="note note--alert" role="note" aria-label="Contested translation note">
+          <p>
+            <strong>Contested translation:</strong> A specific translated line in this
+            entry is disputed. It is not quoted here as settled. The program's martyrdom
+            framing is documented separately from that line.
+          </p>
+        </div>
+      ) : null
+    }
+
+    <p class="lede">{incident.description}</p>
+
+    {
+      isAnchor ? (
+        <div class="note" role="note" aria-label="Cross-reference note">
+          <p>
+            <strong>Cross-reference:</strong> This entry is the anchor case for the child
+            indoctrination research. It is documented in full, including the institution's
+            response and the city investigation, in {incident.crossReference}. That file is
+            a local research file and is not published on this site. This page does not
+            duplicate the case and does not add facts to it.
+          </p>
+        </div>
+      ) : null
+    }
+
+    <dl class="profile-facts">
+      <div>
+        <dt>Entry number</dt>
+        <dd>{incident.number}</dd>
+      </div>
+      <div>
+        <dt>Entry type</dt>
+        <dd>{typeLabel}</dd>
+      </div>
+      <div>
+        <dt>Date</dt>
+        <dd>{incident.dateText}</dd>
+      </div>
+      <div>
+        <dt>Place</dt>
+        <dd>{incident.place}</dd>
+      </div>
+      <div>
+        <dt>Country</dt>
+        <dd>{incident.country} ({incident.countryCode})</dd>
+      </div>
+      {
+        incident.categoryNote ? (
+          <div>
+            <dt>Category note</dt>
+            <dd>{incident.categoryNote}</dd>
+          </div>
+        ) : null
+      }
+      <div>
+        <dt>Last verified</dt>
+        <dd>{incident.lastVerified}</dd>
+      </div>
+    </dl>
+
+    <h2>Media</h2>
+    {
+      incident.media ? (
+        <figure class="incident-figure">
+          <img src={incident.media.src} alt={incident.media.alt} loading="lazy" />
+          <figcaption>
+            <span>{incident.media.caption}</span>
+            <span class="incident-credit">
+              Credit: {incident.media.credit}. License: {incident.media.license}.
+            </span>
+          </figcaption>
+        </figure>
+      ) : (
+        <div class="incident-media-card" role="note" aria-label="Text card, no image">
+          <p class="incident-media-card__label">Text card</p>
+          <p>
+            No licensed photograph or video still fits this entry. The entry is shown as
+            a text record. A labeled editorial chart covers the full list on the
+            <a href="/child-indoctrination/">Child Indoctrination page</a>.
+          </p>
+        </div>
+      )
+    }
+
+    <h2>Sources</h2>
+    <ul class="incident-sources">
+      {
+        incident.sources.map((source) => (
+          <li class="incident-source">
+            <p class="incident-source__name">{source.name}</p>
+            <p class="incident-source__meta muted">Source status: {source.verification}</p>
+            {source.note ? <p class="muted">{source.note}</p> : null}
+            {
+              source.url ? (
+                <p class="incident-source__links">
+                  <a href={source.url} rel="noopener noreferrer">Source link</a>
+                  <span aria-hidden="true"> · </span>
+                  <a href={source.archivedUrl} rel="noopener noreferrer">Archived copy</a>
+                  <span aria-hidden="true"> · </span>
+                  <span>Archive date: {source.archiveDate}</span>
+                </p>
+              ) : (
+                <p class="muted">Local research file. No public link and no archive link.</p>
+              )
+            }
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="note">
+      <p>
+        <strong>Correction and removal:</strong> If a claim no longer meets the evidence
+        standard, we correct it or remove it. Read the
+        <a href="/corrections/">correction and removal process</a>.
+      </p>
+    </div>
+
+    <p class="muted">
+      <a href="/child-indoctrination/">All Child Indoctrination entries</a>
+    </p>
+  </article>
+</Base>

@@ -1,0 +1,35 @@
+{
+  "number": 9,
+  "slug": "pa-unrwa-school-curriculum-2020-2023",
+  "title": "Palestinian Authority and UNRWA school curriculum, West Bank and Gaza, 2020 to 2023 (PROGRAM)",
+  "entryType": "PROGRAM",
+  "dateText": "2020 to 2023",
+  "place": "West Bank and Gaza",
+  "country": "West Bank and Gaza",
+  "countryCode": "PS",
+  "description": "IMPACT-se's review of the 2020-21 Palestinian curriculum, used in both PA and UNRWA schools, found a systematic insertion of violence, martyrdom, and jihad across all grades and subjects, including a grade five study card stating that a pupil's duty toward Al-Aqsa is committing jihad and dying as a martyr, a grade four mathematics problem adding the numbers of martyrs from the two intifadas, and reading material lionizing Dalal Mughrabi, who led the 1978 Coastal Road massacre. IMPACT-se's November 2023 follow-up documented UNRWA-produced study materials, including a ninth-grade reading exercise from an UNRWA school in Gaza celebrating a firebombing attack on a Jewish bus as a \"barbecue party.\" UNRWA's commissioner general acknowledged to the European Parliament on September 1, 2021 that antisemitism and glorification of terrorism exist in the PA textbooks used in UNRWA schools. Documented by IMPACT-se and summarized in UN Watch's written statement to the UN Human Rights Council.",
+  "sources": [
+    {
+      "name": "UN Watch written statement to the UN Human Rights Council, A/HRC/47/NGO/145",
+      "url": "https://digitallibrary.un.org/record/3929609/files/A_HRC_47_NGO_145-EN.pdf",
+      "archivedUrl": "https://web.archive.org/web/20250521223022/https://digitallibrary.un.org/record/3929609/files/A_HRC_47_NGO_145-EN.pdf",
+      "archiveDate": "2025-05-21",
+      "verification": "primary verified"
+    },
+    {
+      "name": "IMPACT-se, UNRWA Education Textbooks and Terror (November 2023)",
+      "url": "https://www.impact-se.org/wp-content/uploads/UNRWA-Education-Textbooks-and-Terror-Nov-2023.pdf",
+      "archivedUrl": "https://web.archive.org/web/20261207145514/https://www.impact-se.org/wp-content/uploads/UNRWA-Education-Textbooks-and-Terror-Nov-2023.pdf",
+      "archiveDate": "2026-12-07",
+      "verification": "primary verified"
+    },
+    {
+      "name": "IMPACT-se, Review of 2022 UNRWA-Produced School Materials",
+      "url": "http://archive.impact-se.org/wp-content/uploads/Review-of-2022-UNRWA-Produced-School-Materials.pdf",
+      "archivedUrl": "https://web.archive.org/web/20270101053355/http://archive.impact-se.org/wp-content/uploads/Review-of-2022-UNRWA-Produced-School-Materials.pdf",
+      "archiveDate": "2027-01-01",
+      "verification": "primary verified"
+    }
+  ],
+  "lastVerified": "2027-01-01"
+}
