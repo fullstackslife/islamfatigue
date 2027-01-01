@@ -121,3 +121,32 @@ All 12 entries: Graphic content flag: none.
 - Subject 3 alternative, an in-country Afghan girls' school or in-country protest photograph: no Commons image with a verifiable CC / public domain license was found in this pass (in-country protest photography is overwhelmingly agency wire). The Paris solidarity protest (entry 3) was collected instead, and a PD VOA still of a Taliban celebration in Kabul (August 2022) exists on Commons as a fallback if an in-country Taliban-era image is needed later.
 - Subject 7 alternative, a larger ISIS flag photograph: no larger license-verified documentary photograph was found; the collected US Army captured-flag photo is 480x360 and should be displayed small. Flag graphics and diagrams on Commons were rejected because the brief required a photograph in a documentary context.
 - Subject 10 alternative, Kfar Aza aftermath interiors: Commons holds CC BY-SA aftermath photographs from Kfar Aza (January 2024), but the collected entry uses the Nova festival memorial instead, which documents the same October 7 attack with zero graphic risk. Kfar Aza material should get an individual graphic-content review before any future use.
+
+---
+
+## Child Indoctrination media (added 2027-01-01)
+
+## C1. chart-entries-by-country.svg (720x460)
+- Path: public/images/incidents/chart-entries-by-country.svg
+- Shows: Editorial horizontal bar chart of the 19 Child Indoctrination entries by country and territory. Gaza Strip 8, West Bank 3, West Bank and Gaza 1, United States 1, Syria and Iraq 1, Yemen 1, Lebanon 1, Iran 1, Austria 1, Germany 1.
+- Source of numbers: the 19 entries in CHILD-INDOCTRINATION-INCIDENTS.md.
+- License: Original work created for IslamFatigue. No third-party content.
+- Credit line to publish: IslamFatigue, editorial chart built from the 19 entries in the list.
+- Supports: /child-indoctrination/ page.
+- Rules check: chart only, no people, no graphic content.
+
+## C2. chart-entries-by-type.svg (720x300)
+- Path: public/images/incidents/chart-entries-by-type.svg
+- Shows: Editorial horizontal bar chart of the 19 Child Indoctrination entries by type. Incidents 10, Programs 7, Contested translation 1, Anchor cross-reference 1.
+- Source of numbers: the 19 entries in CHILD-INDOCTRINATION-INCIDENTS.md and its method note.
+- License: Original work created for IslamFatigue. No third-party content.
+- Credit line to publish: IslamFatigue, editorial chart built from the 19 entries in the list.
+- Supports: /child-indoctrination/ page.
+- Rules check: chart only, no people, no graphic content.
+
+## C3. raqqa-after-isis-sdf-street-2017.jpg (collected, existing entry 1)
+- Reused from the collected library (see entry 1 above).
+- License: Public domain (VOA, US government).
+- Credit line to publish: VOA / US government, public domain, via Wikimedia Commons.
+- Supports: /child-indoctrination/isis-cubs-of-the-caliphate-2014-2017/ entry 14.
+- Caption on the page states that the photo shows the city of Raqqa and does not show a training site or any child.
