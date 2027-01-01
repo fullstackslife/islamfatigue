@@ -120,16 +120,6 @@ const emptyMessage =
     const count = root.querySelector<HTMLElement>('[data-catalog-count]');
     const noResults = root.querySelector<HTMLElement>('[data-catalog-no-results]');
     const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-profile]'));
-    const cardCategories = new Map<HTMLElement, string[]>();
-    for (const card of cards) {
-      let parsed: unknown = [];
-      try {
-        parsed = JSON.parse(card.dataset.categories ?? '[]');
-      } catch {
-        parsed = [];
-      }
-      cardCategories.set(card, Array.isArray(parsed) ? parsed.map(String) : []);
-    }
 
     const apply = () => {
       if (!search || !family || !region || !category) return;
@@ -141,7 +131,8 @@ const emptyMessage =
         const matchesFamily = family.value === '' || card.dataset.family === family.value;
         const matchesRegion = region.value === '' || card.dataset.region === region.value;
         const matchesCategory =
-          category.value === '' || (cardCategories.get(card) ?? []).includes(category.value);
+          category.value === '' ||
+          (JSON.parse(card.dataset.categories ?? '[]') as string[]).includes(category.value);
         const visible = matchesQuery && matchesFamily && matchesRegion && matchesCategory;
         card.hidden = !visible;
         if (visible) shown += 1;

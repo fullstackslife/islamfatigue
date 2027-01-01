@@ -126,8 +126,8 @@ a:hover {
 }
 
 .site-nav a:hover,
-.site-nav a.is-active,
-.site-nav a[aria-current="page"] {
+.site-nav a[aria-current="page"],
+.site-nav a.nav-section {
   color: var(--accent);
   border-block-end-color: var(--accent);
 }
