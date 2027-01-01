@@ -1,9 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
+import ProfileCatalog from '../components/ProfileCatalog.astro';
+import { getProfilesByKind } from '../lib/profiles';
+
+const profiles = getProfilesByKind('individual');
 ---
 
-<Base title="Radical Individuals">
-  <div class="page">
+<Base
+  title="Radical Individuals"
+  description="Profiles of public figures with a documented public record. No individual profiles are published yet."
+>
+  <div class="page page--wide">
     <p class="page__eyebrow">Catalog</p>
     <h1>Radical Individuals</h1>
     <p class="lede">
@@ -11,15 +18,11 @@ import Base from '../layouts/Base.astro';
       incitement to violence, or support for designated terrorist organizations.
     </p>
     <p>
-      No profiles are published yet. Each profile will be built only from an
-      evidence log that meets our <a href="/standards/">evidence standard</a>,
-      and each will carry a link to the
-      <a href="/corrections/">correction and removal process</a>.
+      Each profile will be built only from an evidence log that meets our
+      <a href="/standards/">evidence standard</a>, and each will carry a link to
+      the <a href="/corrections/">correction and removal process</a>. We do not
+      profile private people. Only public figures are in scope.
     </p>
-    <div class="note">
-      <p>
-        We do not profile private people. Only public figures are in scope.
-      </p>
-    </div>
+    <ProfileCatalog kind="individual" profiles={profiles} />
   </div>
 </Base>

@@ -2,6 +2,7 @@
 const sections = [
   { href: '/individuals/', label: 'Individuals' },
   { href: '/organizations/', label: 'Organizations' },
+  { href: '/designations/', label: 'Designations' },
   { href: '/ideology/', label: 'Ideology' },
   { href: '/how-it-spreads/', label: 'How It Spreads' },
   { href: '/reports/', label: 'Reports' },
@@ -23,6 +24,7 @@ const currentPath = Astro.url.pathname;
             <li>
               <a
                 href={item.href}
+                class={currentPath !== item.href && currentPath.startsWith(item.href) ? 'nav-section' : undefined}
                 aria-current={currentPath === item.href ? 'page' : undefined}
               >
                 {item.label}

@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProfileDetail from '../../components/ProfileDetail.astro';
+import { getProfilesByKind } from '../../lib/profiles';
+
+export function getStaticPaths() {
+  return getProfilesByKind('individual').map((profile) => ({
+    params: { slug: profile.slug },
+    props: { profile },
+  }));
+}
+
+const { profile } = Astro.props;
+---
+
+<Base
+  title={`${profile.name.display} (Individual Profile)`}
+  description={profile.summary}
+>
+  <div class="page page--wide">
+    <ProfileDetail profile={profile} />
+  </div>
+</Base>
