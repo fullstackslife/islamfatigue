@@ -1,0 +1,285 @@
+---
+interface NavLink {
+  label: string;
+  href: string;
+  description: string;
+}
+
+interface NavGroup {
+  id: string;
+  label: string;
+  links: NavLink[];
+}
+
+const pathname = Astro.url.pathname;
+
+const navGroups: NavGroup[] = [
+  {
+    id: 'catalog',
+    label: 'Catalog',
+    links: [
+      {
+        label: 'Individuals',
+        href: '/individuals/',
+        description: 'Documented public-record profiles of individuals.',
+      },
+      {
+        label: 'Organizations',
+        href: '/organizations/',
+        description: '59 US State Department designated organizations.',
+      },
+      {
+        label: 'Designations',
+        href: '/designations/',
+        description: 'Structured table of official terrorist designations.',
+      },
+      {
+        label: 'Boycott',
+        href: '/boycott/',
+        description: '37 halal-certified companies from certifier registers.',
+      },
+    ],
+  },
+  {
+    id: 'research',
+    label: 'Research',
+    links: [
+      {
+        label: 'Ideology',
+        href: '/ideology/',
+        description: 'Lead ideology analysis and primary-source case.',
+      },
+      {
+        label: 'How It Spreads',
+        href: '/how-it-spreads/',
+        description: 'Networks, funding channels, and influence vectors.',
+      },
+      {
+        label: 'Child Indoctrination',
+        href: '/child-indoctrination/',
+        description: 'Documented youth recruitment and curriculum cases.',
+      },
+      {
+        label: 'Reports',
+        href: '/reports/',
+        description: '88 attacks cataloged with 15,365+ documented killed.',
+      },
+      {
+        label: 'Government Failure',
+        href: '/government-failure/',
+        description: 'Institutional blind spots and enforcement gaps.',
+      },
+    ],
+  },
+  {
+    id: 'methodology',
+    label: 'Methodology',
+    links: [
+      {
+        label: 'About',
+        href: '/about/',
+        description: 'Mission, scope, and editorial structure.',
+      },
+      {
+        label: 'Standards',
+        href: '/standards/',
+        description: 'Evidence threshold, citations, and sourcing rules.',
+      },
+    ],
+  },
+];
+
+const isActive = (href: string): boolean => {
+  if (href === '/') return pathname === '/';
+  return pathname === href || pathname.startsWith(href);
+};
+
+const isGroupActive = (group: NavGroup): boolean =>
+  group.links.some((link) => isActive(link.href));
+---
+
+<header class="site-header" data-site-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-current={pathname === '/' ? 'page' : undefined}>
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">IslamFatigue</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      <ul class="nav-list">
+        {navGroups.map((group) => (
+          <li class="nav-item">
+            <details class="nav-dropdown" data-nav-dropdown>
+              <summary
+                class:list={['nav-trigger', { 'is-active': isGroupActive(group) }]}
+              >
+                <span>{group.label}</span>
+                <svg
+                  class="chevron"
+                  width="12"
+                  height="12"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 4.5L6 7.5L9 4.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </summary>
+              <div class="dropdown-panel">
+                {group.links.map((link) => (
+                  <a
+                    href={link.href}
+                    class:list={['dropdown-link', { 'is-active': isActive(link.href) }]}
+                    aria-current={isActive(link.href) ? 'page' : undefined}
+                  >
+                    <span class="dropdown-title">{link.label}</span>
+                    <span class="dropdown-desc">{link.description}</span>
+                  </a>
+                ))}
+              </div>
+            </details>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a
+        href="/submit-a-tip/"
+        class:list={['btn-nav btn-nav-outline', { 'is-active': isActive('/submit-a-tip/') }]}
+        aria-current={isActive('/submit-a-tip/') ? 'page' : undefined}
+      >
+        Submit a Tip
+      </a>
+      <a
+        href="/support/"
+        class:list={['btn-nav btn-nav-accent', { 'is-active': isActive('/support/') }]}
+        aria-current={isActive('/support/') ? 'page' : undefined}
+      >
+        Support
+      </a>
+      <button
+        type="button"
+        class="mobile-toggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        data-mobile-toggle
+      >
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path
+            d="M3 5.5H17M3 10H17M3 14.5H17"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-nav-drawer"
+    class="mobile-drawer"
+    hidden
+    data-mobile-drawer
+    aria-label="Mobile navigation"
+  >
+    <div class="wrap mobile-drawer-inner">
+      {navGroups.map((group) => (
+        <div class="mobile-group">
+          <p class="mobile-group-label">{group.label}</p>
+          <ul class="mobile-group-list">
+            {group.links.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class:list={['mobile-link', { 'is-active': isActive(link.href) }]}
+                  aria-current={isActive(link.href) ? 'page' : undefined}
+                >
+                  <span>{link.label}</span>
+                  <span class="mobile-link-desc">{link.description}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+
+      <div class="mobile-actions">
+        <a href="/submit-a-tip/" class="btn-nav btn-nav-outline">Submit a Tip</a>
+        <a href="/support/" class="btn-nav btn-nav-accent">Support</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  if (header) {
+    const dropdowns = Array.from(
+      header.querySelectorAll<HTMLDetailsElement>('[data-nav-dropdown]')
+    );
+    const mobileToggle = header.querySelector<HTMLButtonElement>('[data-mobile-toggle]');
+    const mobileDrawer = header.querySelector<HTMLElement>('[data-mobile-drawer]');
+
+    const closeAllDropdowns = (except?: HTMLDetailsElement) => {
+      for (const dd of dropdowns) {
+        if (dd !== except && dd.open) {
+          dd.open = false;
+        }
+      }
+    };
+
+    for (const dd of dropdowns) {
+      dd.addEventListener('toggle', () => {
+        if (dd.open) closeAllDropdowns(dd);
+      });
+    }
+
+    document.addEventListener('click', (event) => {
+      const target = event.target as Node | null;
+      if (target && !header.contains(target)) {
+        closeAllDropdowns();
+      }
+    });
+
+    const setDrawerOpen = (open: boolean) => {
+      if (!mobileToggle || !mobileDrawer) return;
+      mobileDrawer.hidden = !open;
+      mobileToggle.setAttribute('aria-expanded', String(open));
+      mobileToggle.setAttribute(
+        'aria-label',
+        open ? 'Close navigation menu' : 'Open navigation menu'
+      );
+      document.body.classList.toggle('nav-open', open);
+    };
+
+    mobileToggle?.addEventListener('click', () => {
+      const isOpen = mobileToggle.getAttribute('aria-expanded') === 'true';
+      setDrawerOpen(!isOpen);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeAllDropdowns();
+        if (mobileToggle?.getAttribute('aria-expanded') === 'true') {
+          setDrawerOpen(false);
+          mobileToggle.focus();
+        }
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 960 && mobileDrawer && !mobileDrawer.hidden) {
+        setDrawerOpen(false);
+      }
+    });
+  }
+</script>
